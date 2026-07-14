@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahra K — Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF6E9;
+    --ink:#1D1A17;
+    --coral:#FF5B3C;
+    --mustard:#FFC93C;
+    --teal:#2E8B84;
+    --paper-shadow: rgba(29,26,23,0.15);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(29,26,23,0.08) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+
+  .label{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.72rem;
+  }
+
+  /* ===================== HERO / CLAPPERBOARD ===================== */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 6vh 5vw 8vh;
+    position:relative;
+    text-align:center;
+  }
+
+  .clapper{
+    width:min(720px, 92vw);
+    position:relative;
+    cursor:pointer;
+    user-select:none;
+  }
+
+  .clapper-top{
+    background:repeating-linear-gradient(
+      -15deg,
+      var(--ink),
+      var(--ink) 26px,
+      var(--mustard) 26px,
+      var(--mustard) 52px
+    );
+    height:56px;
+    border-radius:10px 10px 0 0;
+    transform-origin: bottom left;
+    transform: rotate(-8deg) translateY(-6px);
+    transition: transform 0.5s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    position:relative;
+    z-index:2;
+  }
+
+  .clapper.clapped .clapper-top{
+    transform: rotate(0deg) translateY(0);
+  }
+
+  .clapper-body{
+    background:var(--ink);
+    border-radius:0 0 12px 12px;
+    padding: 2.2rem 2rem 2.4rem;
+    box-shadow: 0 18px 0 -6px rgba(29,26,23,0.12), 0 22px 40px rgba(29,26,23,0.25);
+  }
+
+  .slate-row{
+    display:flex;
+    justify-content:space-between;
+    gap:1rem;
+    font-family:'Space Mono', monospace;
+    color:var(--paper);
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-bottom:1px dashed rgba(255,246,233,0.35);
+    padding-bottom:1rem;
+    margin-bottom:1.4rem;
+    flex-wrap:wrap;
+  }
+  .slate-row span b{color:var(--mustard); font-weight:700;}
+
+  .hero-name{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-optical-sizing:auto;
+    color:var(--paper);
+    font-size:clamp(2.6rem, 9vw, 5.4rem);
+    line-height:0.95;
+    letter-spacing:-0.01em;
+  }
+
+  .hero-role{
+    font-family:'Space Mono', monospace;
+    color:var(--coral);
+    font-size:clamp(1rem,2.4vw,1.3rem);
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    margin-top:0.9rem;
+  }
+
+  .clap-hint{
+    margin-top:1.4rem;
+    color:rgba(255,246,233,0.55);
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+  }
+
+  .tagline{
+    margin-top:2.4rem;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.1rem, 2.4vw, 1.5rem);
+    max-width:36ch;
+    color:var(--ink);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:3vh;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.4rem;
+    opacity:0.6;
+  }
+  .scroll-cue .bar{
+    width:1px; height:26px; background:var(--ink);
+    animation: pulseDown 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseDown{
+    0%,100%{transform:scaleY(1); opacity:0.7;}
+    50%{transform:scaleY(0.5); opacity:0.25;}
+  }
+
+  /* ===================== SECTION SHELL ===================== */
+  section{
+    padding: 7rem 6vw;
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    margin-bottom:3rem;
+    flex-wrap:wrap;
+  }
+  .slate-num{
+    font-family:'Space Mono', monospace;
+    background:var(--coral);
+    color:var(--paper);
+    padding:0.15rem 0.55rem;
+    border-radius:4px;
+    font-size:0.8rem;
+    transform:rotate(-2deg);
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  /* ===================== PROFILE / STICKY NOTE ===================== */
+  .note-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .sticky{
+    background:var(--mustard);
+    max-width:640px;
+    padding:2.6rem 2.4rem;
+    transform:rotate(-1.4deg);
+    box-shadow: 6px 10px 0 var(--ink);
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+    line-height:1.55;
+    position:relative;
+  }
+  .sticky::before{
+    content:"";
+    position:absolute;
+    top:-14px; left:38px;
+    width:64px; height:26px;
+    background:rgba(29,26,23,0.15);
+    transform:rotate(-4deg);
+  }
+  .sticky b{color:var(--coral);}
+
+  .strengths-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.7rem;
+    max-width:680px;
+    margin: 2.2rem auto 0;
+  }
+  .strengths-row span{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    padding:0.45rem 0.9rem;
+    background:#fff;
+  }
+  .strengths-row span:nth-child(2){background:var(--teal); color:var(--paper); border-color:var(--teal);}
+  .strengths-row span:nth-child(4){background:var(--coral); color:var(--paper); border-color:var(--coral);}
+
+  /* ===================== CALL SHEET / EXPERIENCE ===================== */
+  .callsheet-header{
+    font-family:'Space Mono', monospace;
+    display:grid;
+    grid-template-columns: 90px 1fr 1fr 140px;
+    gap:1rem;
+    padding: 0 1.6rem 0.8rem;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--ink);
+    border-bottom:2px solid var(--ink);
+    opacity:0.7;
+  }
+  .callsheet-header span:first-child{grid-column: 1 / 3;}
+
+  .job-card{
+    background:#fff;
+    border:1.5px solid var(--ink);
+    border-radius:6px;
+    margin-top:1.1rem;
+    padding:1.5rem 1.6rem;
+    position:relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .job-card:hover{
+    transform: translate(-3px,-3px);
+    box-shadow: 7px 7px 0 var(--coral);
+  }
+
+  .job-top{
+    display:grid;
+    grid-template-columns: 90px 1fr 1fr 140px;
+    gap:1rem;
+    align-items:baseline;
+  }
+  .job-scene{
+    font-family:'Space Mono', monospace;
+    background:var(--ink);
+    color:var(--mustard);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:34px; width:56px;
+    border-radius:4px;
+    font-size:0.9rem;
+  }
+  .job-role{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+  }
+  .job-co{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.95rem;
+    color:var(--teal);
+    font-weight:600;
+  }
+  .job-dates{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    text-align:right;
+    color:var(--ink);
+    opacity:0.7;
+  }
+  .job-notes{
+    list-style:none;
+    margin-top:1rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.5rem;
+  }
+  .job-notes li{
+    font-size:0.95rem;
+    line-height:1.5;
+    padding-left:1.3rem;
+    position:relative;
+  }
+  .job-notes li::before{
+    content:"—";
+    position:absolute; left:0;
+    color:var(--coral);
+  }
+
+  @media (max-width: 700px){
+    .callsheet-header{display:none;}
+    .job-top{grid-template-columns: 56px 1fr; row-gap:0.4rem;}
+    .job-scene{grid-row:1 / 3;}
+    .job-dates{text-align:left; grid-column:2;}
+  }
+
+  /* ===================== BRAND REEL ===================== */
+  .reel-section{padding-top:2rem; padding-bottom:2rem;}
+  .reel{
+    overflow:hidden;
+    border-top:3px dashed var(--ink);
+    border-bottom:3px dashed var(--ink);
+    padding: 1.4rem 0;
+    margin-top:1rem;
+  }
+  .reel-track{
+    display:flex;
+    gap:2.5rem;
+    width:max-content;
+    animation: scrollReel 26s linear infinite;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.4rem;
+  }
+  .reel:hover .reel-track{animation-play-state:paused;}
+  .reel-track span{
+    white-space:nowrap;
+    opacity:0.85;
+  }
+  .reel-track span:nth-child(odd){color:var(--coral);}
+  .reel-track span:nth-child(even){color:var(--teal);}
+  @keyframes scrollReel{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ===================== PORTFOLIO / SCREENING ROOM ===================== */
+  .screening-wrap{
+    background:var(--ink);
+    border-radius:14px;
+    padding: 2.4rem;
+    position:relative;
+  }
+  .screening-wrap::before{
+    content:"NOW SCREENING";
+    position:absolute;
+    top:-14px; left:2.4rem;
+    background:var(--coral);
+    color:var(--paper);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    padding:0.3rem 0.7rem;
+    border-radius:4px;
+    transform:rotate(-2deg);
+  }
+  .video-frame{
+    position:relative;
+    width:100%;
+    padding-bottom:56.25%;
+    height:0;
+    border-radius:8px;
+    overflow:hidden;
+    border:2px solid var(--mustard);
+    display:block;
+  }
+  .video-frame img{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter:brightness(0.75);
+  }
+  .video-frame:hover img{
+    transform:scale(1.03);
+    filter:brightness(0.6);
+  }
+  .play-button{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:78px; height:78px;
+    border-radius:50%;
+    background:var(--coral);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background 0.3s ease;
+  }
+  .video-frame:hover .play-button{
+    transform:translate(-50%,-50%) scale(1.12);
+    background:var(--mustard);
+  }
+  .play-button svg{margin-left:4px;}
+  .video-frame:hover .play-button svg path{fill:var(--ink);}
+  .screening-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:1.4rem;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .screening-foot p{
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.95rem;
+    opacity:0.8;
+    max-width:38ch;
+  }
+  .playlist-link{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--mustard);
+    text-decoration:underline;
+    text-underline-offset:4px;
+    white-space:nowrap;
+  }
+
+  /* ===================== EDUCATION ===================== */
+  .edu-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:1.2rem;
+  }
+  .edu-card{
+    border:1.5px dashed var(--ink);
+    border-radius:8px;
+    padding:1.4rem;
+    background:rgba(255,255,255,0.5);
+  }
+  .edu-year{
+    font-family:'Space Mono', monospace;
+    color:var(--coral);
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+  }
+  .edu-school{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+    margin-top:0.4rem;
+  }
+  .edu-detail{
+    margin-top:0.4rem;
+    font-size:0.9rem;
+    opacity:0.75;
+  }
+
+  /* ===================== CREDITS / CONTACT ===================== */
+  .credits{
+    background:var(--ink);
+    color:var(--paper);
+    padding: 6rem 6vw 4rem;
+    text-align:center;
+    margin-top:4rem;
+  }
+  .credits-title{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+  }
+  .credits-sub{
+    font-family:'Space Mono', monospace;
+    color:var(--mustard);
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    font-size:0.8rem;
+    margin-top:0.6rem;
+  }
+  .credits-roll{
+    max-width:520px;
+    margin: 3rem auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .credits-roll div{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(255,246,233,0.2);
+    padding-bottom:0.9rem;
+    font-size:0.98rem;
+    flex-wrap:wrap;
+    gap:0.4rem;
+  }
+  .credits-roll div span:first-child{
+    font-family:'Space Mono', monospace;
+    color:var(--coral);
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .credits-roll a{
+    text-decoration:underline;
+    text-decoration-color:var(--mustard);
+    text-underline-offset:4px;
+  }
+  .fin{
+    margin-top:3.5rem;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    opacity:0.6;
+    font-size:0.9rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="clapper" id="clapper" role="button" tabindex="0" aria-label="Clap the board">
+      <div class="clapper-top"></div>
+      <div class="clapper-body">
+        <div class="slate-row">
+          <span>PROD: <b>Zahra K Presents</b></span>
+          <span>ROLE: <b>Producer</b></span>
+          <span>LOC: <b>Mumbai</b></span>
+        </div>
+        <h1 class="hero-name">ZAHRA&nbsp;K</h1>
+        <p class="hero-role">Take 47 &nbsp;·&nbsp; and it's a wrap</p>
+      </div>
+    </div>
+    <p class="clap-hint">(click the slate)</p>
+    <p class="tagline">From storyboard to final mix — somehow, it always comes together.</p>
+    <div class="scroll-cue"><span class="bar"></span>scroll</div>
+  </div>
+
+  <!-- PROFILE -->
+  <section id="profile">
+    <div class="section-head">
+      <span class="slate-num">01</span>
+      <h2 class="section-title">The Pitch</h2>
+    </div>
+    <div class="note-wrap">
+      <div class="sticky">
+        Producer with a knack for turning chaos into content that hits the brief <b>(and the deadline)</b>. My sweet spot is animation-heavy production — shepherding a story through <b>storyboard, animatic, animation, BGs, colour, lighting, music and final mix</b> without losing the thread of the original idea. I bridge creative dreams with production reality — budgets, timelines, vendor coordination — all wrapped in calm energy and a not-so-secret love for <b>spreadsheets</b>.
+      </div>
+    </div>
+    <div class="strengths-row">
+      <span>Content &amp; Series Development</span>
+      <span>Animation Production QC</span>
+      <span>Script &amp; Creative Collaboration</span>
+      <span>Vendor &amp; Studio Coordination</span>
+      <span>Competitive &amp; Trend Analysis</span>
+    </div>
+  </section>
+
+  <!-- BRAND REEL -->
+  <section class="reel-section">
+    <div class="section-head">
+      <span class="slate-num">02</span>
+      <h2 class="section-title">Brands In The Credits</h2>
+    </div>
+    <div class="reel">
+      <div class="reel-track" id="reelTrack"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="slate-num">03</span>
+      <h2 class="section-title">Call Sheet</h2>
+    </div>
+
+    <div class="callsheet-header">
+      <span>Scene</span>
+      <span>Role / Production House</span>
+      <span></span>
+      <span>Dates</span>
+    </div>
+
+    <div id="jobs"></div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-head">
+      <span class="slate-num">04</span>
+      <h2 class="section-title">Screening Room</h2>
+    </div>
+    <div class="screening-wrap">
+      <div class="video-frame">
+        <a href="https://www.youtube.com/watch?v=PvPOegDaH-k&list=PLLIYGK3lFp_9JOygoU2fVfOq45_XqX8Ds" target="_blank" rel="noopener" aria-label="Watch on YouTube" style="position:absolute; top:0; left:0; display:block; width:100%; height:100%;">
+          <img src="https://img.youtube.com/vi/PvPOegDaH-k/maxresdefault.jpg" alt="Zahra K — Work Portfolio reel thumbnail" loading="lazy" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/PvPOegDaH-k/hqdefault.jpg';">
+          <span class="play-button">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFF6E9"/></svg>
+          </span>
+        </a>
+      </div>
+      <div class="screening-foot">
+        <p>A running reel of select work — campaigns, films &amp; everything in between.</p>
+        <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLLIYGK3lFp_9JOygoU2fVfOq45_XqX8Ds" target="_blank" rel="noopener">Watch full playlist ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <span class="slate-num">05</span>
+      <h2 class="section-title">Film School & Before</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">Class of 2020</div>
+        <div class="edu-school">Usha Pravin Gandhi College</div>
+        <div class="edu-detail">BA in Films, Television &amp; New Media Production — SGPI 9.25</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Class of 2017</div>
+        <div class="edu-school">Sophia College</div>
+        <div class="edu-detail">XII — 76%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Class of 2015</div>
+        <div class="edu-school">Alexandra Girls English Institution</div>
+        <div class="edu-detail">X — 76%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS / CONTACT -->
+  <div class="credits">
+    <div class="credits-title">Roll Credits</div>
+    <div class="credits-sub">let's make something together</div>
+    <div class="credits-roll">
+      <div><span>Phone</span><a href="tel:+917718081779">+91 77180 81779</a></div>
+      <div><span>Email</span><a href="mailto:zahra.work01@gmail.com">zahra.work01@gmail.com</a></div>
+      <div><span>Based in</span><span>Mumbai, India</span></div>
+      <div><span>Elsewhere</span><a href="#" onclick="return false;">LinkedIn</a></div>
+    </div>
+    <p class="fin">— fin —</p>
+  </div>
+
+<script>
+  // Clapperboard interaction
+  const clapper = document.getElementById('clapper');
+  function clap(){
+    clapper.classList.add('clapped');
+    setTimeout(()=> clapper.classList.remove('clapped'), 900);
+  }
+  clapper.addEventListener('click', clap);
+  clapper.addEventListener('keypress', (e)=>{ if(e.key==='Enter' || e.key===' ') clap(); });
+  window.addEventListener('load', ()=> setTimeout(clap, 600));
+
+  // Brand reel
+  const brands = ["Spotify","Garnier","Hero","Nivea","Acko Health Insurance","Stonex","HDFC Mutual Funds","Jockey","YSL","Voltarol","Sensodyne","Tata Motors","McDowell's","TATA AIA","Probus","Macroman","Iris","Maruti","Jeep","Renault"];
+  const track = document.getElementById('reelTrack');
+  const doubled = [...brands, ...brands];
+  track.innerHTML = doubled.map(b => `<span>${b}</span>`).join('<span style="opacity:0.3">/</span>');
+
+  // Job data
+  const jobs = [
+    {
+      scene:"07", role:"Producer", co:"Prodigious Mumbai", dates:"Jan 2023 – Present",
+      notes:[
+        "Spearheaded production &amp; campaign execution for Spotify, Garnier, Hero, Nivea, Acko Health Insurance, Stonex, HDFC Mutual Funds, Jockey.",
+        "Led the Stonex film — a heavily animation-driven production — with hands-on QC across animatic, animation, BGs, colour &amp; final mix stages.",
+        "Ran heavy CG &amp; post-production for Haleon brands (Voltarol, Sensodyne), overseeing 3D/CG pipeline through to final delivery.",
+        "Collaborated with national and international directors on high-impact productions.",
+        "Ran performance-driven campaigns with budgets of INR 1–5 Cr, optimizing efficiency and ROI.",
+        "Brought in new business from Garnier, Acko &amp; YSL, strengthening long-term partnerships.",
+        "Mentored 2 associate producers — their growth was a personal KPI."
+      ]
+    },
+    {
+      scene:"06", role:"Creative Producer", co:"Adsto Media House", dates:"Sept – Dec 2022",
+      notes:[
+        "Led end-to-end production for a flagship Tata Motors campaign and a McDowell's music video.",
+        "Owned pre-production through final delivery, keeping creative integrity intact under pace."
+      ]
+    },
+    {
+      scene:"05", role:"Producer", co:"Infamous People", dates:"June – Aug 2022",
+      notes:[
+        "Independently ran campaigns for TATA AIA, Probus, Macroman &amp; Iris, concept to execution.",
+        "Produced a series of animation-heavy AVs for TATA, overseeing storyboard-to-final-delivery quality control.",
+        "Primary client contact — aligning creative vision with brand objectives."
+      ]
+    },
+    {
+      scene:"04", role:"Producer", co:"Green Apple Films", dates:"Feb 2020 – Mar 2021",
+      notes:[
+        "Co-ran the development team with another creative producer, sourcing &amp; evaluating strong IPs for shows &amp; films.",
+        "Specialized in auto-centric campaigns — pitched Maruti, Jeep &amp; Renault.",
+        "Contributed to international pitches and an international automotive film."
+      ]
+    },
+    {
+      scene:"03", role:"Agency Producer", co:"Beanbag By New", dates:"—",
+      notes:[
+        "Produced digital content for the brand's YouTube channel, matched to platform and tone.",
+        "Streamlined workflows to align output with channel strategy."
+      ]
+    },
+    {
+      scene:"02", role:"Creative Producer", co:"Independent Feature Film", dates:"2019 – 2020",
+      notes:[
+        "Ran production logistics across four locations — Goa, Kashmir, Manali &amp; Mumbai.",
+        "Led casting of principal cast: Manish Wadhwa, Seema Biswas &amp; Gopal Dutt."
+      ]
+    },
+    {
+      scene:"01", role:"Freelance Production Assistant", co:"Little Lamb Films", dates:"2018 – 2019",
+      notes:[
+        "Worked on MAD — India's first interactive campaign.",
+        "Supported on-ground production for AIB's Chintu Ka Birthday."
+      ]
+    }
+  ];
+
+  document.getElementById('jobs').innerHTML = jobs.map(j => `
+    <div class="job-card">
+      <div class="job-top">
+        <span class="job-scene">${j.scene}</span>
+        <span class="job-role">${j.role}</span>
+        <span class="job-co">${j.co}</span>
+        <span class="job-dates">${j.dates}</span>
+      </div>
+      <ul class="job-notes">
+        ${j.notes.map(n => `<li>${n}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+</script>
+
+</body>
+</html>
